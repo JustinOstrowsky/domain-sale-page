@@ -204,24 +204,24 @@
       <section class="hero" aria-labelledby="page-title">
         <div class="content">
           <p class="eyebrow">Premium domain available</p>
-          <h1 id="page-title"><span class="domain">example.com</span> is for sale.</h1>
+          <h1 id="page-title"><span class="domain" data-domain>example.com</span> is for sale.</h1>
           <p class="lede">
             A clear, memorable domain for your next company, product, or campaign.
             Replace this copy with a short note about the opportunity, asking price,
             or purchase process.
           </p>
           <div class="actions">
-            <a class="button" href="mailto:hello@example.com?subject=Domain%20Inquiry">Make an offer</a>
-            <span class="contact">Contact: <a href="mailto:hello@example.com">hello@example.com</a></span>
+            <a class="button" href="mailto:hello@example.com?subject=Domain%20Inquiry" data-contact-link>Make an offer</a>
+            <span class="contact">Contact: <a href="mailto:hello@example.com" data-contact-link data-contact-email>hello@example.com</a></span>
           </div>
         </div>
 
         <aside class="panel" aria-label="Domain highlights">
-          <div class="mark">D</div>
+          <div class="mark" data-domain-mark>D</div>
           <div class="details">
             <div class="detail">
               <span>Domain</span>
-              <strong>example.com</strong>
+              <strong data-domain>example.com</strong>
             </div>
             <div class="detail">
               <span>Status</span>
@@ -229,14 +229,45 @@
             </div>
             <div class="detail">
               <span>Contact</span>
-              <strong>hello@example.com</strong>
+              <strong data-contact-email>hello@example.com</strong>
             </div>
           </div>
         </aside>
       </section>
       <footer>
-        Replace <strong>example.com</strong> and <strong>hello@example.com</strong> before publishing.
+        Serious inquiries only. All offers are reviewed privately.
       </footer>
     </main>
+    <script>
+      const CONTACT_EMAIL = "hello@example.com";
+      const FALLBACK_DOMAIN = "example.com";
+
+      const displayDomain = (window.location.hostname || FALLBACK_DOMAIN)
+        .replace(/^www\./i, "");
+      const subject = encodeURIComponent(`Inquiry about ${displayDomain}`);
+
+      document.title = `${displayDomain} is for sale`;
+
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        description.content = `${displayDomain} is available for purchase.`;
+      }
+
+      document.querySelectorAll("[data-domain]").forEach((element) => {
+        element.textContent = displayDomain;
+      });
+
+      document.querySelectorAll("[data-domain-mark]").forEach((element) => {
+        element.textContent = displayDomain.charAt(0).toUpperCase() || "D";
+      });
+
+      document.querySelectorAll("[data-contact-email]").forEach((element) => {
+        element.textContent = CONTACT_EMAIL;
+      });
+
+      document.querySelectorAll("[data-contact-link]").forEach((element) => {
+        element.href = `mailto:${CONTACT_EMAIL}?subject=${subject}`;
+      });
+    </script>
   </body>
 </html>
